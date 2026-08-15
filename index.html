@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAT/DATA 1810 — Course Home</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">STAT/DATA <span>1810</span></a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="outcomes.html">PLOs &amp; CLOs</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="notes.html">Notes Paradigm</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h1 class="page-title">STAT/DATA 1810</h1>
+  <p class="page-sub">
+    Course outline hub: learning outcomes, the 15-week schedule, the assessment system, and the four
+    notes paradigms. One color system runs through every page —
+    <span class="pill p-found">Foundations</span>
+    <span class="pill p-data">Data</span>
+    <span class="pill p-cs">CS</span>
+    <span class="pill p-stat">STAT</span>
+  </p>
+
+  <section class="card">
+    <h2>Pages</h2>
+    <div class="grid">
+      <a class="navcard c-data" href="outcomes.html">
+        <h3>PLOs &amp; CLOs</h3>
+        <p>All 6 program outcomes and 12 course outcomes with collapsible detail — 83 sub-outcomes, each tagged with where it's learned, practiced, and assessed.</p>
+      </a>
+      <a class="navcard c-found" href="schedule.html">
+        <h3>Course Schedule</h3>
+        <p>The 15-week outline: Foundations → 14 ETV cycles → CS → STAT, plus the dataset spine and every class-by-class cycle.</p>
+      </a>
+      <a class="navcard c-cs" href="assessments.html">
+        <h3>Assessments</h3>
+        <p>Points distribution, cumulative exam structure, check-ins, labs, drills, and the four question types.</p>
+      </a>
+      <a class="navcard c-stat" href="notes.html">
+        <h3>Notes Paradigm</h3>
+        <p>The course in four blocks — Foundations, Data, CS, STAT — with outcomes and functions for each.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How the term flows</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Weeks</th><th>Block</th><th>What happens</th><th>CLOs</th></tr></thead>
+        <tbody>
+          <tr class="row-found">
+            <td class="ctr"><strong>1–2</strong></td>
+            <td><span class="pill p-found">Foundations</span></td>
+            <td>Course systems, Positron, projects and directories, storage magnitudes, types, containers, the pipe</td>
+            <td><span class="pill p-plo">CLO 1</span> <span class="pill p-plo">CLO 7 (intro)</span></td>
+          </tr>
+          <tr class="row-data">
+            <td class="ctr"><strong>3–9</strong></td>
+            <td><span class="pill p-data">Data (ETV)</span></td>
+            <td>14 class meetings = 14 complete <strong>Extract → Transform → Visualize</strong> cycles on real datasets; ethics infused; ME1 &amp; ME2</td>
+            <td><span class="pill p-plo">CLO 2</span> <span class="pill p-plo">CLO 3</span> <span class="pill p-plo">CLO 4</span> <span class="pill p-plo">CLO 12</span></td>
+          </tr>
+          <tr class="row-cs">
+            <td class="ctr"><strong>10–12</strong></td>
+            <td><span class="pill p-cs">CS</span></td>
+            <td>Control flow, loops and accumulators, purrr <code>map()</code>, writing and debugging functions; ME3</td>
+            <td><span class="pill p-plo">CLO 5</span> <span class="pill p-plo">CLO 6</span> <span class="pill p-plo">CLO 7</span> <span class="pill p-plo">CLO 8</span></td>
+          </tr>
+          <tr class="row-stat">
+            <td class="ctr"><strong>13–15</strong></td>
+            <td><span class="pill p-stat">STAT</span></td>
+            <td>Statistical questions &amp; hypothesis testing: ANOVA, chi-square, simple linear regression; Final in finals week</td>
+            <td><span class="pill p-plo">CLO 10</span> <span class="pill p-plo">CLO 12</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Grade at a glance</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Assessment</th><th>Count</th><th class="num">Weight</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill p-exam">FE</span> Final Exam</td><td>1×</td><td class="num">32.5%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--exam)"></div></div></td></tr>
+          <tr><td><span class="pill p-exam">ME</span> Midterm Exams</td><td>3×</td><td class="num">25%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--exam)"></div></div></td></tr>
+          <tr><td><span class="pill p-ci">CI_s</span> Check-Ins (self)</td><td>15×</td><td class="num">15%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--ci)"></div></div></td></tr>
+          <tr><td><span class="pill p-ci">CI_c</span> Check-Ins (collaborative)</td><td>11×</td><td class="num">10%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--ci)"></div></div></td></tr>
+          <tr><td><span class="pill p-lab">L</span> Labs</td><td>15×</td><td class="num">10%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--lab)"></div></div></td></tr>
+          <tr><td><span class="pill p-drill">D</span> Drills</td><td>ongoing</td><td class="num">7.5%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--drill)"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0">Full breakdown, exam coverage, and question types on the <a href="assessments.html">Assessments page</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Dataset spine</h2>
+    <div id="datasets"></div>
+  </section>
+
+  <section class="card">
+    <h2>Functions &amp; packages covered</h2>
+    <div id="functions"></div>
+  </section>
+
+  <footer class="site">
+    STAT/DATA 1810 · Cal Poly · Schedule and details subject to change; the syllabus is authoritative.
+  </footer>
+</div>
+
+<script src="assets/data/clos.js"></script>
+<script src="assets/data/datasets.js"></script>
+<script src="assets/data/functions.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderDatasets("#datasets");
+    renderFunctions("#functions");
+  });
+</script>
+</body>
+</html>

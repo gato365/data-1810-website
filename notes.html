@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Paradigm — STAT/DATA 1810</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">STAT/DATA <span>1810</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="outcomes.html">PLOs &amp; CLOs</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="notes.html" class="active">Notes Paradigm</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h1 class="page-title">Notes Paradigm</h1>
+  <p class="page-sub">
+    The course notes are organized into four paradigms. Each tab shows the block's weeks, the CLOs
+    it owns (expand a CLO for its sub-outcomes and where each is
+    <span class="pill p-notes">Learned</span> · practiced · <span class="pill p-exam">Assessed</span>),
+    and the functions introduced there.
+  </p>
+
+  <div data-tabs>
+    <div class="tabs">
+      <button class="active">1 · Foundations</button>
+      <button>2 · Data</button>
+      <button>3 · CS</button>
+      <button>4 · STAT</button>
+    </div>
+    <div class="tab-panels">
+
+      <!-- ============ Foundations ============ -->
+      <div class="tab-panel active">
+        <h2><span class="pill p-found">Foundations</span> Weeks 1–2</h2>
+        <p>
+          Course systems and the R environment: Positron, project-based file management
+          (<code>R/</code> and <code>Data/</code>), storage magnitudes, variable assignment, data and
+          container types, and the pipe. Notes arrive as classroom lectures
+          <span class="pill p-notes">NC</span> with videos <span class="pill p-notes">NV</span>
+          reinforcing; drills open in week 2.
+        </p>
+        <div id="clos-foundations"></div>
+        <h3>Functions introduced</h3>
+        <div id="fn-foundations"></div>
+      </div>
+
+      <!-- ============ Data ============ -->
+      <div class="tab-panel">
+        <h2><span class="pill p-data">Data</span> Weeks 3–9 · the ETV engine</h2>
+        <p>
+          Fourteen class meetings, fourteen complete <strong>Extract → Transform → Visualize</strong>
+          cycles (C1–C12 plus ME1, ME2) on real datasets — import/export, cleaning, and
+          visualization are learned inside the cycles rather than as isolated units. Ethics
+          (CLO 12) is infused into cycles C6 and C8. Reproducible documents (CLO 9) are
+          <em>used</em> throughout but formally assessed in the follow-on course; help-documentation
+          skills (CLO 11) build all term.
+        </p>
+        <div id="clos-data"></div>
+        <h3>Functions introduced</h3>
+        <div id="fn-data"></div>
+      </div>
+
+      <!-- ============ CS ============ -->
+      <div class="tab-panel">
+        <h2><span class="pill p-cs">CS</span> Weeks 10–12</h2>
+        <p>
+          Programming constructs, motivated by the data work that came before: control flow and
+          logical operators (wk 10), loops and accumulators, purrr <code>map()</code> and
+          <code>\()</code> with the "combine 30 Excel files" motivator (wks 10–11), then function
+          anatomy, scoping, and debugging — packaging an ETV workflow into
+          <code>import_season()</code> (wk 12). ME3 closes the block.
+        </p>
+        <div id="clos-cs"></div>
+        <h3>Functions introduced</h3>
+        <div id="fn-cs"></div>
+      </div>
+
+      <!-- ============ STAT ============ -->
+      <div class="tab-panel">
+        <h2><span class="pill p-stat">STAT</span> Weeks 13–15</h2>
+        <p>
+          Statistical questions and hypothesis testing on datasets the class already knows:
+          inference foundations and one-way ANOVA (Coffee, wk 13), chi-square (GOATs, wk 14), and
+          simple linear regression (GOATs, wk 15) — one <code>.qmd</code> built from scratch each
+          week. Ethics categories Modeling, Transparency, and Consequences land here.
+        </p>
+        <div id="clos-stat"></div>
+        <h3>Functions introduced</h3>
+        <div id="fn-stat"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:24px">
+    <h2>Code legend</h2>
+    <div id="legend"></div>
+  </section>
+
+  <footer class="site">
+    Sources: 04_CLOs_by_LPA.md · 05_Assessment_by_CLOs.md — edit <code>assets/data/clos.js</code> and <code>assets/data/functions.js</code> to update this page.
+  </footer>
+</div>
+
+<script src="assets/data/clos.js"></script>
+<script src="assets/data/functions.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderParadigm("#clos-foundations", "Foundations", { lpa: true });
+    renderParadigm("#clos-data", "Data", { lpa: true });
+    renderParadigm("#clos-cs", "CS", { lpa: true });
+    renderParadigm("#clos-stat", "STAT", { lpa: true });
+    renderFunctions("#fn-foundations", "Foundations");
+    renderFunctions("#fn-data", "Data");
+    renderFunctions("#fn-cs", "CS");
+    renderFunctions("#fn-stat", "STAT");
+    renderLegend("#legend");
+  });
+</script>
+</body>
+</html>

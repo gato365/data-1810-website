@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLOs &amp; CLOs — STAT/DATA 1810</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">STAT/DATA <span>1810</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="outcomes.html" class="active">PLOs &amp; CLOs</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="notes.html">Notes Paradigm</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h1 class="page-title">Program &amp; Course Learning Outcomes</h1>
+  <p class="page-sub">
+    Six program outcomes (STAT-BS) and twelve course outcomes. Click any row to expand its details —
+    each CLO opens into its expanded topics and a sub-outcome table showing where each item is
+    <span class="pill p-notes">Learned</span>, practiced, and
+    <span class="pill p-exam">Assessed</span>.
+  </p>
+
+  <section class="card">
+    <h2>Code legend</h2>
+    <details class="clo">
+      <summary>What do the codes mean? (NV, NC, L, D, FE, ME1+, CI_s, …)</summary>
+      <div class="body"><div id="legend"></div></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Program Learning Objectives <span class="pill p-plo">STAT-BS</span></h2>
+    <div id="plos"></div>
+  </section>
+
+  <section class="card" id="clo-section">
+    <h2>Course Learning Objectives <span class="pill p-data">DATA</span> <span class="pill p-cs">CS</span> <span class="pill p-stat">STAT</span></h2>
+    <div class="toolbar">
+      <button data-open-all>Expand all</button>
+      <button data-close-all>Collapse all</button>
+    </div>
+    <div id="clos"></div>
+  </section>
+
+  <section class="card">
+    <h2>Totals</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>CLO</th><th class="num">Sub-outcomes</th><th class="num">Assessed</th><th class="num">OPT</th><th class="num">DEF</th><th class="num">NA</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">12</td><td class="num">9</td><td class="num">0</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>2</td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>3</td><td class="num">6</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>4</td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>5</td><td class="num">7</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>6</td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>7</td><td class="num">8</td><td class="num">7</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>8</td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>9</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td>10</td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>11</td><td class="num">4</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>12</td><td class="num">7</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr style="font-weight:700;background:#f1f5f9"><td>Total</td><td class="num">83</td><td class="num">68</td><td class="num">5</td><td class="num">7</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site">
+    Sources: 00_PLOs.md · 01_CLOs.md · 04_CLOs_by_LPA.md — edit <code>assets/data/clos.js</code> to update this page.
+  </footer>
+</div>
+
+<script src="assets/data/clos.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderLegend("#legend");
+    renderPLOs("#plos");
+    renderCLOs("#clos", { lpa: true });
+    initToolbar("#clo-section");
+  });
+</script>
+</body>
+</html>

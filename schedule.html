@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule — STAT/DATA 1810</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">STAT/DATA <span>1810</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="outcomes.html">PLOs &amp; CLOs</a>
+      <a href="schedule.html" class="active">Schedule</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="notes.html">Notes Paradigm</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h1 class="page-title">Course Schedule</h1>
+  <p class="page-sub">
+    Fifteen weeks in four blocks:
+    <span class="pill p-found">Foundations</span> wks 1–2 ·
+    <span class="pill p-data">Data (ETV)</span> wks 3–9 ·
+    <span class="pill p-cs">CS</span> wks 10–12 ·
+    <span class="pill p-stat">STAT</span> wks 13–15.
+    Weeks 3–9 run as <strong>14 complete Extract → Transform → Visualize cycles</strong> (C1–C12 + two midterms):
+    every class meeting runs the whole cycle on a real dataset, and the <em>emphasized</em> stage rotates by day.
+  </p>
+
+  <div data-tabs>
+    <div class="tabs">
+      <button class="active">15-Week Outline</button>
+      <button>ETV Cycles (wks 3–9)</button>
+      <button>Topics by Area</button>
+      <button>Dataset Spine</button>
+    </div>
+    <div class="tab-panels">
+
+      <!-- ============ TAB 1: 15-week outline (Table 2) ============ -->
+      <div class="tab-panel active">
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Wk</th><th>Block</th><th>Monday</th><th>Wednesday</th><th>Dataset · question</th><th>Assets</th></tr></thead>
+            <tbody>
+              <tr class="row-found">
+                <td class="ctr"><strong>1</strong></td><td><span class="pill p-found">Found.</span></td>
+                <td><strong>Syllabus + drill app</strong>: token, rules, first warm-ups</td>
+                <td>Positron, projects, directories, storage magnitudes</td>
+                <td>— (tiny demo objects)</td>
+                <td>Intro-Positron video reinforces</td>
+              </tr>
+              <tr class="row-found">
+                <td class="ctr"><strong>2</strong></td><td><span class="pill p-found">Found.</span></td>
+                <td>Types, coercion, assignment, selected operators</td>
+                <td>Vectors, data frames, lists, accessing, pipe; <strong>5-min preview: one whole cycle run live</strong></td>
+                <td>penguins snippets</td>
+                <td>V1 + F-videos reinforce; drills M1–M4 open</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>3</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C1</span> E: <code>read_csv()</code>, <code>glimpse()</code>; light <code>filter()</code> → histogram</td>
+                <td><span class="pill p-data">C2</span> E: <code>read_excel()</code>, sheets; T: <code>select()</code>, <code>case_when()</code>/<code>if_else()</code> home/away → points by venue</td>
+                <td>⏺Coffee "What does spending look like?" · Kobe "Points, home vs away?"</td>
+                <td>Cycles 1–2 · V2</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>4</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C3</span> T: stringr <code>str_detect()</code>, <code>str_to_lower()</code>, recode → flagged scatter</td>
+                <td><span class="pill p-data">C4</span> T: stringr categories + lubridate timestamps → counts by hour/type</td>
+                <td>Fast-food "Which items are mislabeled?" · SLO crime "Where/when do incidents cluster?"</td>
+                <td>V5, V8</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>5</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C5</span> T: <code>pivot_longer()</code>/<code>pivot_wider()</code> + join team info → paired comparison</td>
+                <td class="row-exam" style="background:var(--exam-bg)"><span class="pill p-exam">ME1</span> <strong>Midterm 1 (wks 1–4)</strong></td>
+                <td>Kobe reuse "Home/away, properly shaped?"</td>
+                <td>V4</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>6</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C6</span> T→V: <code>count()</code>, props, forcats <code>fct_infreq()</code>/<code>fct_lump()</code> → bar + mosaic; <em>Ethics: Representation/Fairness</em></td>
+                <td><span class="pill p-data">C7</span> V: conditional props <code>.by=</code> → grammar deepened: scales, labels, themes</td>
+                <td>Coffee reuse "Origins × roasts?" · "Same table, better told?"</td>
+                <td>V3, V6</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>7</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C8</span> E: scrape, <code>parse_number()</code>; <code>summarise()</code> mean/median/sd/IQR → dual center-lines; <em>Ethics: Measurement</em></td>
+                <td><span class="pill p-data">C9</span> T: cache habit <code>write_csv()</code>; drop LA, re-summarise → before/after plot</td>
+                <td>⏺Counties "Why mean ≫ median?" · "Does the story survive?"</td>
+                <td>Cycle 3</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>8</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C10</span> E: one <code>httr2::request()</code>; unnest, <code>mutate()</code> → hist + density</td>
+                <td><span class="pill p-data">C11</span> V: <code>if_else()</code> flags, date bins → box/violin by month, scatter</td>
+                <td>⏺Weather "How windy was January?" · "Which days were extreme?"</td>
+                <td>Cycle 4 E1 · V7</td>
+              </tr>
+              <tr class="row-data">
+                <td class="ctr"><strong>9</strong></td><td><span class="pill p-data">ETV</span></td>
+                <td><span class="pill p-data">C12</span> <strong>Integrated capstone</strong>: <code>mutate()</code> rates, <code>filter()</code> → two visualizations, one claim (violin + labeled scatter)</td>
+                <td style="background:var(--exam-bg)"><span class="pill p-exam">ME2</span> <strong>Midterm 2 (wks 5–8)</strong></td>
+                <td>⏺NBA GOATs "Peak, longevity, or both?"</td>
+                <td>Cycle 5</td>
+              </tr>
+              <tr class="row-cs">
+                <td class="ctr"><strong>10</strong></td><td><span class="pill p-cs">CS</span></td>
+                <td>Control flow: operators, <code>if</code>/<code>else</code>, flags</td>
+                <td>Loops: accumulators, <code>for</code>/<code>while</code></td>
+                <td>Weather reuse — flag impossible rows</td>
+                <td>V9, V10</td>
+              </tr>
+              <tr class="row-cs">
+                <td class="ctr"><strong>11</strong></td><td><span class="pill p-cs">CS</span></td>
+                <td>purrr <code>map()</code> + <code>\()</code> vs loops</td>
+                <td><strong>Motivator: import &amp; combine 30 Excel files</strong></td>
+                <td>Kobe game logs ×30 seasons; Weather ×12</td>
+                <td>V12 · Cycle 4 E1–E3</td>
+              </tr>
+              <tr class="row-cs">
+                <td class="ctr"><strong>12</strong></td><td><span class="pill p-cs">CS</span></td>
+                <td>Functions: wrap wk-11 into <code>import_season()</code>; scoping</td>
+                <td>Debug dojo; help docs · <span class="pill p-exam">ME3</span> <strong>Midterm 3 (wks 9–12)</strong></td>
+                <td>wk-11 pipeline, one call</td>
+                <td>V11 (fns)</td>
+              </tr>
+              <tr class="row-stat">
+                <td class="ctr"><strong>13</strong></td><td><span class="pill p-stat">STAT</span></td>
+                <td>SQ &amp; HT foundations; <strong>.qmd from scratch #1</strong>; ANOVA</td>
+                <td>ANOVA interpretation, effect size</td>
+                <td>Coffee reuse — "Does rating differ by origin?"</td>
+                <td>V13–14</td>
+              </tr>
+              <tr class="row-stat">
+                <td class="ctr"><strong>14</strong></td><td><span class="pill p-stat">STAT</span></td>
+                <td>Chi-square; .qmd #2</td>
+                <td>Interpretation; <em>Ethics: Modeling</em></td>
+                <td>GOATs reuse — era × position</td>
+                <td>V15</td>
+              </tr>
+              <tr class="row-stat">
+                <td class="ctr"><strong>15</strong></td><td><span class="pill p-stat">STAT</span></td>
+                <td>SLR; .qmd #3; <em>Ethics: Transparency/Consequences</em></td>
+                <td>Capstone review · <span class="pill p-exam">FE</span> <strong>Final: finals week</strong></td>
+                <td>GOATs reuse — points ~ seasons</td>
+                <td>V16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ TAB 2: ETV cycles (Table 3) ============ -->
+      <div class="tab-panel">
+        <p style="color:var(--muted)">Every cell runs E→T→V; <strong>bold marks the stage spotlighted that day</strong>. Datasets are reused only when reuse adds a new question or skill.</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Wk</th><th>Day</th><th>Cycle · question</th><th>Dataset (source)</th><th>Extract</th><th>Transform</th><th>Visualize</th></tr></thead>
+            <tbody>
+              <tr class="row-data"><td class="ctr">3</td><td>Mon</td><td><span class="pill p-data">C1</span> "What does spending look like?"</td><td>⏺Coffee <span class="pill p-src-csv">CSV</span></td><td><strong><code>read_csv()</code>, <code>glimpse()</code></strong></td><td>light <code>filter()</code></td><td>histogram of amount spent</td></tr>
+              <tr class="row-data"><td class="ctr">3</td><td>Wed</td><td><span class="pill p-data">C2</span> "How do Kobe's points look, home vs away?"</td><td>Kobe game log <span class="pill p-src-excel">Excel</span></td><td><strong><code>read_excel()</code>, sheets</strong></td><td><code>select()</code>; <strong><code>case_when()</code>/<code>if_else()</code></strong> to clean home/away</td><td>points by venue (col/box)</td></tr>
+              <tr class="row-data"><td class="ctr">4</td><td>Mon</td><td><span class="pill p-data">C3</span> "Which menu items are mislabeled?"</td><td>Fast-food menu <span class="pill p-src-csv">CSV</span></td><td><code>read_csv()</code></td><td><strong>stringr: <code>str_detect()</code>, <code>str_to_lower()</code>, recoding</strong></td><td>flagged scatter</td></tr>
+              <tr class="row-data"><td class="ctr">4</td><td>Wed</td><td><span class="pill p-data">C4</span> "Where and when do incidents cluster?"</td><td>SLO crime log <span class="pill p-src-csv">CSV</span></td><td><code>read_csv()</code></td><td><strong>stringr on categories + lubridate on timestamps</strong></td><td>counts by hour/type</td></tr>
+              <tr class="row-data"><td class="ctr">5</td><td>Mon</td><td><span class="pill p-data">C5</span> "Home/away scoring, properly shaped?"</td><td>Kobe reuse <span class="pill p-src-excel">Excel</span></td><td><code>read_excel()</code></td><td><strong><code>pivot_longer()</code>/<code>pivot_wider()</code></strong>; then <strong>join</strong> team info</td><td>paired comparison plot</td></tr>
+              <tr style="background:var(--exam-bg)"><td class="ctr">5</td><td>Wed</td><td colspan="5"><span class="pill p-exam">ME1</span> <strong>Midterm 1 (wks 1–4)</strong></td></tr>
+              <tr class="row-data"><td class="ctr">6</td><td>Mon</td><td><span class="pill p-data">C6</span> "Which origins × roasts dominate?"</td><td>Coffee reuse <span class="pill p-src-csv">CSV</span></td><td><code>read_csv()</code></td><td><code>count()</code>, props, <strong>forcats: <code>fct_infreq()</code>, <code>fct_lump()</code></strong></td><td><strong>bar + mosaic</strong>; Ethics: Representation/Fairness (small n)</td></tr>
+              <tr class="row-data"><td class="ctr">6</td><td>Wed</td><td><span class="pill p-data">C7</span> "Same table, better told?"</td><td>Coffee reuse</td><td>cached</td><td>conditional props <code>.by=</code></td><td><strong>ggplot grammar deepened: scales, labels, themes</strong></td></tr>
+              <tr class="row-data"><td class="ctr">7</td><td>Mon</td><td><span class="pill p-data">C8</span> "Why does mean ≫ median county?"</td><td>⏺Counties <span class="pill p-src-scrape">Scrape</span></td><td><strong><code>htmltab</code>/scrape, <code>parse_number()</code></strong></td><td><code>summarise(mean, median, sd, IQR)</code></td><td>dual center-lines on distribution; Ethics: Measurement</td></tr>
+              <tr class="row-data"><td class="ctr">7</td><td>Wed</td><td><span class="pill p-data">C9</span> "Does the story survive without LA?"</td><td>Counties reuse (cached)</td><td><code>write_csv()</code>/re-read (<strong>cache habit</strong>)</td><td><strong>robustness: drop outlier, re-summarise</strong></td><td>before/after paired plot</td></tr>
+              <tr class="row-data"><td class="ctr">8</td><td>Mon</td><td><span class="pill p-data">C10</span> "How windy was January here?"</td><td>⏺Weather <span class="pill p-src-api">API</span></td><td><strong><code>httr2::request()</code>, one endpoint</strong></td><td>unnest to tibble, <code>mutate()</code></td><td><strong>hist + density</strong></td></tr>
+              <tr class="row-data"><td class="ctr">8</td><td>Wed</td><td><span class="pill p-data">C11</span> "Which days were extreme?"</td><td>Weather reuse</td><td>cached JSON</td><td>flags via <code>if_else()</code>; date bins</td><td><strong>box/violin by month; scatter</strong></td></tr>
+              <tr class="row-data"><td class="ctr">9</td><td>Mon</td><td><span class="pill p-data">C12</span> "GOATs: peak, longevity, or both?"</td><td>⏺NBA GOATs <span class="pill p-src-excel">Excel</span></td><td><code>read_excel()</code></td><td><code>mutate()</code> rates, <code>filter()</code></td><td><strong>two visualizations, one claim</strong> (violin + labeled scatter)</td></tr>
+              <tr style="background:var(--exam-bg)"><td class="ctr">9</td><td>Wed</td><td colspan="5"><span class="pill p-exam">ME2</span> <strong>Midterm 2 (wks 5–8)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem">C12 lands Monday so ME2 keeps its Wednesday slot; the integrated-capstone role stays with C12.</p>
+      </div>
+
+      <!-- ============ TAB 3: Topics by area (Table 1) ============ -->
+      <div class="tab-panel">
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Area</th><th>Topic</th><th>Details</th><th>CLO</th><th>Delivered</th></tr></thead>
+            <tbody>
+              <tr class="row-found"><td><span class="pill p-found">Foundations</span></td><td>Course systems</td><td>Syllabus; drill app: token/name, rules (4×/wk, 5–20 min), spaced review</td><td>—</td><td>Wk 1 Mon (class)</td></tr>
+              <tr class="row-found"><td><span class="pill p-found">Foundations</span></td><td>Environment</td><td>R, Positron, projects, <code>R/</code>·<code>Data/</code> dirs, storage magnitudes</td><td><span class="pill p-plo">1</span></td><td>Wk 1 Wed (class) → videos reinforce</td></tr>
+              <tr class="row-found"><td><span class="pill p-found">Foundations</span></td><td>Data structures</td><td>Data types: numeric, character, factor, date; coercion; assignment; selected operators</td><td><span class="pill p-plo">1</span> <span class="pill p-plo">7</span></td><td>Wk 2 Mon (class) → videos reinforce</td></tr>
+              <tr class="row-found"><td><span class="pill p-found">Foundations</span></td><td>Data structures</td><td>Vectors, data frames, lists (matrix/array); accessing data (<code>$</code>, <code>[ ]</code>, <code>[[ ]]</code>); the pipe</td><td><span class="pill p-plo">1</span></td><td>Wk 2 Wed (class) → videos reinforce</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>ETV mechanism</td><td>Every class meeting = one complete E→T→V cycle on a real dataset; one stage emphasized per day; datasets reused only when reuse adds a new question or skill</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">3</span> <span class="pill p-plo">4</span></td><td>Wks 3–9, all 14 sessions (C1–C12 + ME1, ME2)</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Extraction — CSV</td><td><span class="pill p-data">C1</span> Coffee: <code>read_csv()</code>, <code>glimpse()</code>, light <code>filter()</code> → histogram of spending</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">3</span> <span class="pill p-plo">4</span></td><td>Wk 3 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Extraction — Excel</td><td><span class="pill p-data">C2</span> Kobe game log: <code>read_excel()</code>, sheets; <code>select()</code>; <code>case_when()</code>/<code>if_else()</code> to clean home/away → points by venue</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">3</span> <span class="pill p-plo">4</span></td><td>Wk 3 Wed</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Transformation — strings</td><td><span class="pill p-data">C3</span> Fast-food menu (CSV): stringr <code>str_detect()</code>, <code>str_to_lower()</code>, recoding → flagged scatter</td><td><span class="pill p-plo">3</span> <span class="pill p-plo">2</span> <span class="pill p-plo">4</span></td><td>Wk 4 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Transformation — strings &amp; dates</td><td><span class="pill p-data">C4</span> SLO crime log (CSV): stringr on categories + lubridate on timestamps → counts by hour/type</td><td><span class="pill p-plo">3</span> <span class="pill p-plo">2</span> <span class="pill p-plo">4</span></td><td>Wk 4 Wed</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Transformation — reshape &amp; join</td><td><span class="pill p-data">C5</span> Kobe reuse: <code>pivot_longer()</code>/<code>pivot_wider()</code> + join to team info → paired comparison plot</td><td><span class="pill p-plo">3</span> <span class="pill p-plo">2</span> <span class="pill p-plo">4</span></td><td>Wk 5 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Visualization — categorical</td><td><span class="pill p-data">C6</span> Coffee reuse: <code>count()</code>, proportions, forcats (<code>fct_infreq</code>, <code>fct_lump</code>) → bar + mosaic; Ethics: Representation, Fairness (small n)</td><td><span class="pill p-plo">4</span> <span class="pill p-plo">3</span> <span class="pill p-plo">12</span></td><td>Wk 6 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Visualization — grammar</td><td><span class="pill p-data">C7</span> Coffee reuse (cached): conditional props <code>.by=</code> → ggplot grammar deepened: scales, labels, themes</td><td><span class="pill p-plo">4</span> <span class="pill p-plo">3</span></td><td>Wk 6 Wed</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Extraction — web scrape</td><td><span class="pill p-data">C8</span> Counties (Wikipedia): htmltab scrape, <code>parse_number()</code>; <code>summarise(mean, median, sd, IQR)</code> → dual center-lines; Ethics: Measurement</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">4</span> <span class="pill p-plo">12</span></td><td>Wk 7 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Transformation — robustness &amp; caching</td><td><span class="pill p-data">C9</span> Counties reuse: <code>write_csv()</code> cache habit; drop LA, re-summarise → before/after paired plot</td><td><span class="pill p-plo">3</span> <span class="pill p-plo">2</span> <span class="pill p-plo">4</span></td><td>Wk 7 Wed</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Extraction — API</td><td><span class="pill p-data">C10</span> Weather (Open-Meteo): one <code>httr2::request()</code>; unnest to tibble, <code>mutate()</code> → hist + density</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">3</span> <span class="pill p-plo">4</span></td><td>Wk 8 Mon</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Visualization — numeric</td><td><span class="pill p-data">C11</span> Weather reuse (cached JSON): flags via <code>if_else()</code>, date bins → box/violin by month, scatter</td><td><span class="pill p-plo">4</span> <span class="pill p-plo">3</span> <span class="pill p-plo">7</span></td><td>Wk 8 Wed</td></tr>
+              <tr class="row-data"><td><span class="pill p-data">Data (ETV)</span></td><td>Integrated capstone</td><td><span class="pill p-data">C12</span> NBA GOATs (Excel): <code>mutate()</code> rates, <code>filter()</code> → two visualizations, one defensible claim (violin + labeled scatter)</td><td><span class="pill p-plo">2</span> <span class="pill p-plo">3</span> <span class="pill p-plo">4</span></td><td>Wk 9 Mon</td></tr>
+              <tr class="row-cs"><td><span class="pill p-cs">CS</span></td><td>Control flow</td><td><code>if</code>/<code>else</code>, <code>ifelse()</code>, full operator set</td><td><span class="pill p-plo">7</span></td><td>Wk 10</td></tr>
+              <tr class="row-cs"><td><span class="pill p-cs">CS</span></td><td>Loops / iteration</td><td>Accumulators, <code>for</code>/<code>while</code>; purrr <code>map()</code> + <code>\()</code>; motivator: combining many Excel files</td><td><span class="pill p-plo">5</span> <span class="pill p-plo">6</span></td><td>Wks 10–11</td></tr>
+              <tr class="row-cs"><td><span class="pill p-cs">CS</span></td><td>Functions</td><td>Anatomy, defaults, scoping, debugging; package an ETV workflow</td><td><span class="pill p-plo">8</span></td><td>Wk 12</td></tr>
+              <tr class="row-stat"><td><span class="pill p-stat">STAT</span></td><td>SQ &amp; HT foundations</td><td>Point estimate, CI, HT, p-value, effect size</td><td><span class="pill p-plo">10</span></td><td>Wk 13</td></tr>
+              <tr class="row-stat"><td><span class="pill p-stat">STAT</span></td><td>One-Way ANOVA / Chi-Square / SLR</td><td>SQ &amp; HT, one per week</td><td><span class="pill p-plo">10</span></td><td>Wks 13 / 14 / 15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ TAB 4: dataset spine (rendered from data) ============ -->
+      <div class="tab-panel">
+        <div id="datasets"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site">
+    Source: Timeline_pure_ETV_infused_C2.md — ETV cycle functions are subject to change; the final version lives in the syllabus and on this site.
+  </footer>
+</div>
+
+<script src="assets/data/clos.js"></script>
+<script src="assets/data/datasets.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderDatasets("#datasets");
+  });
+</script>
+</body>
+</html>
