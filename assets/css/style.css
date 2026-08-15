@@ -251,3 +251,56 @@ footer.site {
   .page-title { font-size: 1.35rem; }
   th, td { padding: 6px 7px; }
 }
+
+/* ---------- sub-outcome heading inside CLO cards ---------- */
+h4.sub-h { margin: 14px 0 6px; font-size: 0.95rem; }
+h4.sub-h .sub-hint { font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+
+/* ---------- interactive question-type table ---------- */
+table.qtable tr.qrow { cursor: pointer; }
+table.qtable tr.qrow:hover td { background: #eef2f7; }
+table.qtable tr.qrow.open td { background: #eef2f7; }
+table.qtable td.qtoggle { color: var(--data); font-size: 0.85rem; white-space: nowrap; }
+table.qtable tr.qex { display: none; }
+table.qtable tr.qex.open { display: table-row; }
+table.qtable tr.qex > td { background: #f8fafc; border-top: none; }
+.qex-inner ol { margin: 6px 0 0; padding-left: 22px; }
+.qex-inner li { margin: 6px 0; }
+.qex-inner pre { margin: 6px 0 2px; }
+.qnote { color: var(--muted); font-size: 0.82rem; }
+
+/* ---------- code blocks (multi-line) ---------- */
+pre {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5;
+  margin: 10px 0;
+}
+pre code { background: none; border: none; padding: 0; white-space: pre; color: inherit; font-size: inherit; }
+pre .cmt { color: #94a3b8; }
+pre .yml { color: #7dd3fc; }
+pre .hd  { color: #fcd34d; font-weight: 700; }
+pre .fence { color: #86efac; }
+
+/* ---------- notes-format visual model ---------- */
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 10px 0 14px; }
+.flow .step {
+  flex: 1 1 140px; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line);
+  background: var(--card); font-size: 0.88rem; position: relative;
+}
+.flow .step b { display: block; margin-bottom: 2px; }
+.flow .step small { color: var(--muted); }
+.flow .step.f-data { border-top: 4px solid var(--data); }
+.flow .step.f-found { border-top: 4px solid var(--found); }
+.flow .step.f-cs { border-top: 4px solid var(--cs); }
+.flow .step.f-stat { border-top: 4px solid var(--stat); }
+.flow .step.f-lab { border-top: 4px solid var(--lab); }
+.flow .step.f-drill { border-top: 4px solid var(--drill); }
+.flow .step.f-gray { border-top: 4px solid var(--gray); }
+
+/* ---------- how-to box (home) ---------- */
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; }
+.howto div { font-size: 0.92rem; }
+.howto b { display: block; margin-bottom: 2px; }
+.callout { background: var(--data-bg); border-left: 4px solid var(--data); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 12px 0; font-size: 0.92rem; }
+.callout.c-drill { background: var(--drill-bg); border-left-color: var(--drill); }
+.callout.c-found { background: var(--found-bg); border-left-color: var(--found); }

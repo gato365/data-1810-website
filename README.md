@@ -24,6 +24,7 @@ the browser. (They are `.js` rather than `.json` because browsers block `fetch()
 | `assets/data/clos.js` | PLOs, all 12 CLOs + 83 sub-outcomes with Learn/Practice/Assess codes, code legend | outcomes page, notes page, legends |
 | `assets/data/datasets.js` | The dataset spine (name, source, cycles, questions, reuse) | home + schedule "Dataset Spine" |
 | `assets/data/functions.js` | Functions/packages covered, grouped by package with core/optional/deferred status | home + notes "Functions" tables |
+| `assets/data/questions.js` | The 14 question types, each with a prompt pattern and 1–3 examples | assessments "Question types" interactive table |
 
 The schedule tables and assessment weights are written directly in `schedule.html` /
 `assessments.html` (they change rarely); edit those files to update them.

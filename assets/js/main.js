@@ -125,6 +125,9 @@ function cloCard(clo, opts) {
   if (clo.details && clo.details.length) {
     html += "<ul>" + clo.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>";
   }
+  html += '<h4 class="sub-h">Sub-outcomes of CLO ' + clo.num +
+    ' <span class="sub-hint">— the ' + clo.subs.length + ' specific, assessable skills that together make up this outcome. ' +
+    'Each row is one skill; its codes show where it is learned, practiced, and assessed.</span></h4>';
   html += subTable(clo.subs, { lpa: opts.lpa });
   html += "</div></details>";
   return html;
@@ -224,6 +227,43 @@ function renderLegend(sel) {
     '<p style="color:var(--muted);font-size:0.9rem;margin-bottom:0">' +
     "Exams are cumulative: <strong>ME1+</strong> means first assessable on Midterm 1 and eligible on every exam after. " +
     "A trailing <strong>*</strong> (e.g. NC*) means mentioned in class only.</p>";
+}
+
+/* ---------- question types: interactive table ---------- */
+function renderQuestionTypes(sel) {
+  var el = document.querySelector(sel);
+  if (!el || !window.DATA_QUESTIONS) return;
+  var types = window.DATA_QUESTIONS.types;
+  var html = '<div class="tbl-scroll"><table class="qtable"><thead><tr>' +
+    "<th>Type</th><th>Name</th><th>Prompt pattern</th><th>Student…</th><th></th></tr></thead><tbody>";
+  types.forEach(function (t) {
+    html += '<tr class="qrow" data-q="' + t.num + '" tabindex="0" title="Click to show examples">' +
+      "<td>" + pill("Type " + t.num, PARADIGM_CLASS[t.color] || "p-gray") + "</td>" +
+      "<td><strong>" + esc(t.name) + "</strong></td>" +
+      "<td>" + esc(t.pattern) + "</td>" +
+      "<td>" + (t.readsCode ? pill("reads code", "p-notes") : pill("produces", "p-notes")) + "</td>" +
+      '<td class="qtoggle">▸ examples</td></tr>';
+    html += '<tr class="qex" data-qex="' + t.num + '"><td colspan="5"><div class="qex-inner">' +
+      "<strong>Example" + (t.examples.length > 1 ? "s" : "") + " (" + t.examples.length + ")</strong>" +
+      "<ol>" + t.examples.map(function (e) {
+        return "<li>" + esc(e.stem) +
+          (e.code ? "<pre><code>" + esc(e.code) + "</code></pre>" : "") +
+          (e.note ? '<div class="qnote">' + esc(e.note) + "</div>" : "") + "</li>";
+      }).join("") + "</ol></div></td></tr>";
+  });
+  html += "</tbody></table></div>" +
+    '<p style="color:var(--muted);font-size:0.9rem;margin-bottom:0">Click a row to show or hide its examples. Edit <code>assets/data/questions.js</code> to change types or examples.</p>';
+  el.innerHTML = html;
+  el.querySelectorAll(".qrow").forEach(function (row) {
+    function toggle() {
+      var ex = el.querySelector('[data-qex="' + row.getAttribute("data-q") + '"]');
+      var open = ex.classList.toggle("open");
+      row.classList.toggle("open", open);
+      row.querySelector(".qtoggle").textContent = (open ? "▾ " : "▸ ") + "examples";
+    }
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function () {

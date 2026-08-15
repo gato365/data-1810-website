@@ -83,6 +83,7 @@
           <em>used</em> throughout but formally assessed in the follow-on course; help-documentation
           skills (CLO 11) build all term.
         </p>
+        <div class="callout"><strong>How each learning cycle is built.</strong> Every cycle (1) <strong>begins with the data</strong> — the dataset and its source are on the table before any tool is named; (2) <strong>highlights what students can accomplish with the data</strong> — the guiding question is something worth answering; and (3) <strong>demonstrates the progression from working with the data to producing a meaningful result</strong> — the class walks E → T → V to an answer in one meeting. See the <a href="schedule.html">Schedule → ETV Cycles</a> tab for all 12.</div>
         <h3>Instructional outline: the ETV workflow</h3>
         <div class="tbl-scroll">
           <table>
@@ -162,6 +163,87 @@
 
     </div>
   </div>
+
+  <section class="card" style="margin-top:24px">
+    <h2>What one set of notes looks like</h2>
+    <p style="margin-top:0">Every notes document is a Quarto file whose headings <em>are</em> the paradigm's instructional outline — students always know where they are in the cycle, and labs and drills reuse the same skeleton. Below is the visual model and a mock <code>.qmd</code> for one Data-block cycle (C10, week 8). <em>Illustrative — the real notes will differ in detail.</em></p>
+
+    <h3>Visual model — one ETV notes document</h3>
+    <div class="flow">
+      <div class="step f-gray"><b>YAML header</b><small>title = cycle + question · week · which stage is spotlighted</small></div>
+      <div class="step f-data"><b>1 · Notes, description &amp; ethics</b><small>context, why we care, ethics category, today's new tool</small></div>
+      <div class="step f-data"><b>2 · Question</b><small>one guiding question, in a blockquote</small></div>
+      <div class="step f-data"><b>3 · Extract</b><small>code chunk: import/collect (spotlighted this cycle)</small></div>
+      <div class="step f-data"><b>4 · Transform</b><small>code chunk: clean · reshape · recode; cache to <code>Data/</code></small></div>
+      <div class="step f-data"><b>5 · Visualize</b><small>code chunk: one appropriate plot</small></div>
+      <div class="step f-data"><b>6 · Answer</b><small>one-sentence answer + one limitation from §1</small></div>
+      <div class="step f-drill"><b>Hooks</b><small>comments naming the drill and lab that reuse this cycle</small></div>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem">The same shape holds for the other blocks: a <span class="pill p-found">Foundations</span> notes file has three headings (See it · Define it · Apply it), a <span class="pill p-cs">CS</span> file has three (Motivation · Definition · Practice), and a <span class="pill p-stat">STAT</span> file has seven (Statistical question → … → Answer). Labs use the same headings, first with blanks to fill and later from scratch.</p>
+
+    <h3>Mock <code>.qmd</code></h3>
+    <pre><code><span class="yml">---</span>
+<span class="yml">title: &quot;C10 · How windy was January here?&quot;</span>
+<span class="yml">subtitle: &quot;DATA 1810 · Week 8 · ETV cycle 10 · Extract emphasized&quot;</span>
+<span class="yml">format: html</span>
+<span class="yml">---</span>
+
+<span class="cmt">&lt;!-- Every ETV notes document has the same six sections, in this order. --&gt;</span>
+
+<span class="hd">## 1. Notes, description &amp; ethics</span>
+
+Cal Poly students bike to class. Wind matters. The National Weather Service
+exposes hourly observations for the SLO airport station through a public API.
+**Ethics (Measurement):** an airport anemometer is not campus — what does
+&quot;windy&quot; mean at the location we care about?
+
+**Today&#x27;s spotlight: Extract.** New tool: `httr2`.
+
+<span class="hd">## 2. Question</span>
+
+&gt; How windy was January here — and how often was it *very* windy?
+
+<span class="hd">## 3. Extract</span>
+
+<span class="fence">```{r}</span>
+library(tidyverse)
+library(httr2)
+
+req  &lt;- request(&quot;https://api.weather.gov/stations/KSBP/observations&quot;) |&gt;
+          req_url_query(start = &quot;2026-01-01T00:00:00Z&quot;, end = &quot;2026-01-31T23:59:59Z&quot;)
+resp &lt;- req |&gt; req_perform() |&gt; resp_body_json()
+<span class="fence">```</span>
+
+<span class="hd">## 4. Transform</span>
+
+<span class="fence">```{r}</span>
+wind &lt;- tibble(obs = resp$features) |&gt;
+  unnest_wider(obs) |&gt;
+  unnest_wider(properties) |&gt;
+  transmute(time  = ymd_hms(timestamp),
+            speed = windSpeed$value)          # km/h
+
+write_csv(wind, &quot;Data/wind_jan.csv&quot;)          # cache habit
+<span class="fence">```</span>
+
+<span class="hd">## 5. Visualize</span>
+
+<span class="fence">```{r}</span>
+ggplot(wind, aes(x = speed)) +
+  geom_histogram(binwidth = 2) +
+  geom_density(aes(y = after_stat(count) * 2)) +
+  labs(x = &quot;Wind speed (km/h)&quot;, y = &quot;Hours&quot;)
+<span class="fence">```</span>
+
+<span class="hd">## 6. Answer</span>
+
+Median hourly wind was ~__ km/h; __ % of hours exceeded 20 km/h.
+Answer the question in one sentence, then name one limitation from §1.
+
+<span class="cmt">&lt;!-- Drill hook: D-wk8 reuses steps 4–5 on the cached CSV. --&gt;</span>
+<span class="cmt">&lt;!-- Lab hook:   Lab 8 repeats the cycle on a different endpoint. --&gt;</span>
+</code></pre>
+  </section>
 
   <section class="card" style="margin-top:24px">
     <h2>Code legend</h2>

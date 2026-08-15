@@ -116,33 +116,14 @@
       <li>Each online drill has a <strong>clear specification</strong>.</li>
       <li>Drills are aligned with the <span class="pill p-notes">Notes</span>, <span class="pill p-lab">Labs</span>, CLOs, and the <span class="pill p-exam">Exam</span> question formats.</li>
       <li>Drills give students repeated, focused practice <em>before</em> they apply the skills in labs.</li>
+      <li>Drills are also used to <strong>introduce and reinforce some of the more challenging topics</strong> — a hard idea can appear in a drill before it is formally taught, and keep returning after.</li>
     </ul>
   </section>
 
-  <section class="card">
+  <section class="card" id="qtypes">
     <h2>Question types</h2>
-    <p>Exam and check-in questions come in these consistent forms. Types 1–4 read or critique supplied code; Types 5–14 ask students to produce, complete, predict, calculate, interpret, or reflect.</p>
-    <div class="tbl-scroll">
-      <table>
-        <thead><tr><th>Type</th><th>Name</th><th>Prompt pattern</th><th>Example</th></tr></thead>
-        <tbody>
-          <tr><td><span class="pill p-data">Type 1</span></td><td><strong>Find / fix the bug</strong></td><td>Erroneous code is supplied; identify (and correct) what is wrong.</td><td><em>“What is wrong with this code?”</em></td></tr>
-          <tr><td><span class="pill p-cs">Type 2</span></td><td><strong>Explain code</strong></td><td>Code is supplied; explain what it is doing.</td><td><em>“Explain what this code is doing.”</em></td></tr>
-          <tr><td><span class="pill p-stat">Type 3</span></td><td><strong>Improve code</strong></td><td>Rewrite supplied code more efficiently.</td><td><em>“Write this code in a more efficient way.”</em></td></tr>
-          <tr><td><span class="pill p-found">Type 4</span></td><td><strong>Compare code</strong></td><td>Two snippets are supplied; state the difference.</td><td><em>“What is the difference between the two code snippets provided?”</em></td></tr>
-          <tr><td><span class="pill p-data">Type 5</span></td><td><strong>Write code from a spec</strong></td><td>A data/task specification followed by a request to write R code.</td><td><em>“Using <code>dplyr</code>, create a new data frame called <code>gentoo_bills</code>…”</em></td></tr>
-          <tr><td><span class="pill p-cs">Type 6</span></td><td><strong>Complete / fill in</strong></td><td>Complete partial code, a blank, or a reasoning table.</td><td><em>“Complete the code below to combine these vectors into a matrix.”</em></td></tr>
-          <tr><td><span class="pill p-stat">Type 7</span></td><td><strong>Predict output</strong></td><td>Code is supplied; state the resulting value/output (and why).</td><td><em>“What value will be stored in <code>heavy_penguins</code>?”</em></td></tr>
-          <tr><td><span class="pill p-found">Type 8</span></td><td><strong>Interpret plot / output</strong></td><td>A plot, table, console output, or model summary is the stimulus; explain a value or result.</td><td><em>“Based on this plot, which name was most popular in each generation?”</em></td></tr>
-          <tr><td><span class="pill p-data">Type 9</span></td><td><strong>Look up / calculate a value</strong></td><td>Compute or look up a count, summary, or percentage, often after a data-manipulation stimulus.</td><td><em>“If 60°F is your threshold for swimming, how many days had ‘swimable’ temperatures?”</em></td></tr>
-          <tr><td><span class="pill p-cs">Type 10</span></td><td><strong>Selected response</strong></td><td>MC / MS / TF; conceptual or “which code” with distractors built from common mistakes.</td><td><em>“Which of the following joins could we have used — inner, left, right, and/or full?”</em></td></tr>
-          <tr><td><span class="pill p-stat">Type 11</span></td><td><strong>Reflection / design preference</strong></td><td>Longer reflective or preference response.</td><td><em>“Which version do you prefer to read — color or facets? Why?”</em></td></tr>
-          <tr><td><span class="pill p-found">Type 12</span></td><td><strong>Direct concept / purpose response</strong></td><td>A direct “what / why / describe” prompt answered in prose; no code supplied.</td><td><em>“What is a factor and when would you use one?”</em></td></tr>
-          <tr><td><span class="pill p-data">Type 13</span></td><td><strong>Match / order</strong></td><td>Match items to descriptions, or put steps/lines in the correct order.</td><td><em>“Put these steps in the order they run.”</em></td></tr>
-          <tr><td><span class="pill p-cs">Type 14</span></td><td><strong>End-to-end data task</strong></td><td>One dataset held constant across several subparts: import/clean → visualize → interpret.</td><td><em>Multi-part question on a single dataset.</em></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p>Exam and check-in questions come in these consistent forms. Types 1–4 <span class="pill p-notes">read</span> supplied code and critique it; Types 5–14 <span class="pill p-notes">produce</span> — write, complete, predict, calculate, interpret, or reflect. <strong>Click any row</strong> to see one to three examples.</p>
+    <div id="question-types"></div>
   </section>
 
   <section class="card">
@@ -178,7 +159,7 @@
       <table>
         <thead><tr><th>Type</th><th>Rhythm</th><th>Nature</th></tr></thead>
         <tbody>
-          <tr><td><span class="pill p-drill">Drills</span></td><td>~4×/week, 5–20 min each, via the drill app</td><td>Spaced review; questions return until they stick. Weeks build on drills opened in week 1–2.</td></tr>
+          <tr><td><span class="pill p-drill">Drills</span></td><td>~4×/week, 5–20 min each, via the drill app</td><td>Spaced review; questions return until they stick. Weeks build on drills opened in week 1–2. Also introduce and reinforce the more challenging topics.</td></tr>
           <tr><td><span class="pill p-ci">Check-Ins</span></td><td>In class, 10–15 minutes</td><td>Self (15×) and collaborative (11×) versions; low-stakes retrieval of recent material.</td></tr>
           <tr><td><span class="pill p-lab">Labs</span></td><td>15×, take-home</td><td>AI-permitted applied practice; the main venue for API/scrape/export skills and inference output.</td></tr>
           <tr><td><span class="pill p-exam">Exams</span></td><td>Wed of weeks 5, 9, 12 + finals week</td><td>Cumulative with per-exam emphasis; 60-minute midterms, 35-question final.</td></tr>
@@ -194,6 +175,12 @@
 </div>
 
 <script src="assets/data/clos.js"></script>
+<script src="assets/data/questions.js"></script>
 <script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderQuestionTypes("#question-types");
+  });
+</script>
 </body>
 </html>
