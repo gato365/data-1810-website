@@ -121,52 +121,27 @@
 
   <section class="card">
     <h2>Question types</h2>
-    <p>Exam and check-in questions come in these consistent forms. Types 1–4 read or critique code; Types 5–11 ask students to produce, complete, predict, interpret, or reflect.</p>
-    <div class="grid">
-      <div class="navcard c-data" style="cursor:default">
-        <h3><span class="pill p-data">Type 1</span> Find the bug</h3>
-        <p>What is wrong with this code?</p>
-      </div>
-      <div class="navcard c-cs" style="cursor:default">
-        <h3><span class="pill p-cs">Type 2</span> Explain</h3>
-        <p>Explain what this code is doing.</p>
-      </div>
-      <div class="navcard c-stat" style="cursor:default">
-        <h3><span class="pill p-stat">Type 3</span> Improve</h3>
-        <p>Write this code in a more efficient way.</p>
-      </div>
-      <div class="navcard c-found" style="cursor:default">
-        <h3><span class="pill p-found">Type 4</span> Compare</h3>
-        <p>What is the difference between the two code snippets provided?</p>
-      </div>
-      <div class="navcard c-data" style="cursor:default">
-        <h3><span class="pill p-data">Type 5</span> Write from a spec</h3>
-        <p>Write code from a contextual specification. <em>e.g., “Write code to classify a song as too short, a possible match, or too long based on its length.”</em></p>
-      </div>
-      <div class="navcard c-cs" style="cursor:default">
-        <h3><span class="pill p-cs">Type 6</span> Complete</h3>
-        <p>Complete partial code or a reasoning table. <em>e.g., “Complete the code below to combine these vectors into a matrix.”</em></p>
-      </div>
-      <div class="navcard c-stat" style="cursor:default">
-        <h3><span class="pill p-stat">Type 7</span> Predict output</h3>
-        <p>Say what the code will produce and why. <em>e.g., “What does <code>class()</code> return when you input <code>movie_info</code>? Why?”</em></p>
-      </div>
-      <div class="navcard c-found" style="cursor:default">
-        <h3><span class="pill p-found">Type 8</span> Interpret</h3>
-        <p>Interpret a plot or output. <em>e.g., “Based on this plot, which name was most popular in each generation?”</em></p>
-      </div>
-      <div class="navcard c-data" style="cursor:default">
-        <h3><span class="pill p-data">Type 9</span> Lookup</h3>
-        <p>Numeric/data lookup. <em>e.g., “If 60°F is your threshold for swimming, how many days had ‘swimable’ temperatures?”</em></p>
-      </div>
-      <div class="navcard c-cs" style="cursor:default">
-        <h3><span class="pill p-cs">Type 10</span> Conceptual</h3>
-        <p>Conceptual selected response. <em>e.g., “Which of the following joins could we have used — inner, left, right, and/or full?”</em></p>
-      </div>
-      <div class="navcard c-stat" style="cursor:default">
-        <h3><span class="pill p-stat">Type 11</span> Reflect</h3>
-        <p>Reflection/design preference. <em>e.g., “Which version do you prefer to read — color or facets? Why?”</em></p>
-      </div>
+    <p>Exam and check-in questions come in these consistent forms. Types 1–4 read or critique supplied code; Types 5–14 ask students to produce, complete, predict, calculate, interpret, or reflect.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Type</th><th>Name</th><th>Prompt pattern</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill p-data">Type 1</span></td><td><strong>Find / fix the bug</strong></td><td>Erroneous code is supplied; identify (and correct) what is wrong.</td><td><em>“What is wrong with this code?”</em></td></tr>
+          <tr><td><span class="pill p-cs">Type 2</span></td><td><strong>Explain code</strong></td><td>Code is supplied; explain what it is doing.</td><td><em>“Explain what this code is doing.”</em></td></tr>
+          <tr><td><span class="pill p-stat">Type 3</span></td><td><strong>Improve code</strong></td><td>Rewrite supplied code more efficiently.</td><td><em>“Write this code in a more efficient way.”</em></td></tr>
+          <tr><td><span class="pill p-found">Type 4</span></td><td><strong>Compare code</strong></td><td>Two snippets are supplied; state the difference.</td><td><em>“What is the difference between the two code snippets provided?”</em></td></tr>
+          <tr><td><span class="pill p-data">Type 5</span></td><td><strong>Write code from a spec</strong></td><td>A data/task specification followed by a request to write R code.</td><td><em>“Using <code>dplyr</code>, create a new data frame called <code>gentoo_bills</code>…”</em></td></tr>
+          <tr><td><span class="pill p-cs">Type 6</span></td><td><strong>Complete / fill in</strong></td><td>Complete partial code, a blank, or a reasoning table.</td><td><em>“Complete the code below to combine these vectors into a matrix.”</em></td></tr>
+          <tr><td><span class="pill p-stat">Type 7</span></td><td><strong>Predict output</strong></td><td>Code is supplied; state the resulting value/output (and why).</td><td><em>“What value will be stored in <code>heavy_penguins</code>?”</em></td></tr>
+          <tr><td><span class="pill p-found">Type 8</span></td><td><strong>Interpret plot / output</strong></td><td>A plot, table, console output, or model summary is the stimulus; explain a value or result.</td><td><em>“Based on this plot, which name was most popular in each generation?”</em></td></tr>
+          <tr><td><span class="pill p-data">Type 9</span></td><td><strong>Look up / calculate a value</strong></td><td>Compute or look up a count, summary, or percentage, often after a data-manipulation stimulus.</td><td><em>“If 60°F is your threshold for swimming, how many days had ‘swimable’ temperatures?”</em></td></tr>
+          <tr><td><span class="pill p-cs">Type 10</span></td><td><strong>Selected response</strong></td><td>MC / MS / TF; conceptual or “which code” with distractors built from common mistakes.</td><td><em>“Which of the following joins could we have used — inner, left, right, and/or full?”</em></td></tr>
+          <tr><td><span class="pill p-stat">Type 11</span></td><td><strong>Reflection / design preference</strong></td><td>Longer reflective or preference response.</td><td><em>“Which version do you prefer to read — color or facets? Why?”</em></td></tr>
+          <tr><td><span class="pill p-found">Type 12</span></td><td><strong>Direct concept / purpose response</strong></td><td>A direct “what / why / describe” prompt answered in prose; no code supplied.</td><td><em>“What is a factor and when would you use one?”</em></td></tr>
+          <tr><td><span class="pill p-data">Type 13</span></td><td><strong>Match / order</strong></td><td>Match items to descriptions, or put steps/lines in the correct order.</td><td><em>“Put these steps in the order they run.”</em></td></tr>
+          <tr><td><span class="pill p-cs">Type 14</span></td><td><strong>End-to-end data task</strong></td><td>One dataset held constant across several subparts: import/clean → visualize → interpret.</td><td><em>Multi-part question on a single dataset.</em></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
